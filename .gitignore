@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+
+# Video, datasets and model weights never go in git
+data/
+*.mp4
+*.mov
+*.pt
+*.pth
+*.onnx
+*.mlpackage/
+*.mlmodelc/
+
+# Tools
+.DS_Store
+.temp/
+.branches/
+node_modules/
+xcuserdata/
+DerivedData/
+.build/
