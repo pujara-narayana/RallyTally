@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Label the ball</title>
+<style>
+  :root { color-scheme: dark; --line: #3a3f45; --soft: #a3abb3; --mark: #d7f205; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template: auto 1fr auto / 240px 1fr; background: #15181b; color: #eef1f3; font: 14px/1.45 system-ui, sans-serif; }
+  header { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 48px; }
+  #task { font-weight: 600; } #note { color: var(--soft); } #note.bad { color: #ff9c8a; }
+  nav { overflow: auto; border-right: 1px solid var(--line); padding: 8px; }
+  nav h2 { font-size: 13px; margin: 12px 8px 4px; overflow-wrap: anywhere; }
+  nav button { display: flex; justify-content: space-between; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
+  nav button:hover { background: #22272c; } nav button[aria-current=true] { background: #2d343b; }
+  nav .done { color: var(--mark); }
+  main { position: relative; overflow: hidden; min-width: 0; min-height: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  footer { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 8px 16px; display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; color: var(--soft); }
+  footer button { background: #22272c; border: 1px solid var(--line); color: #eef1f3; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--mark); outline-offset: 1px; }
+  kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: #eef1f3; }
+  #strip { display: flex; gap: 2px; flex: 1 1 100%; }
+  #strip i { flex: 1; height: 10px; border-radius: 2px; background: #2b3036; cursor: pointer; }
+  #strip i.ball { background: var(--mark); } #strip i.unseen { background: #e08a3c; } #strip i.none { background: #5f7f9c; }
+  #strip i.guess { opacity: .45; } #strip i.here { outline: 2px solid #fff; }
+</style>
+<header><span id="task" role="status">Loading</span><span id="note"></span></header>
+<nav id="list" aria-label="Clips"></nav>
+<main><canvas id="view"></canvas></main>
+<footer>
+  <div id="strip"></div>
+  <button id="unseen"><kbd>Space</kbd> In play, but I can't see it</button>
+  <button id="none"><kbd>N</kbd> No ball in play</button>
+  <button id="accept"><kbd>Enter</kbd> Keep the guess</button>
+  <button id="erase"><kbd>Delete</kbd> Clear</button>
+  <span><kbd>←</kbd> <kbd>→</kbd> frame</span><span><kbd>P</kbd> play</span>
+  <span>scroll: zoom</span><span>right-drag: move</span><span><kbd>F</kbd> far court</span><span><kbd>0</kbd> whole picture</span>
+  <button id="redo">Mark the court again</button>
+</footer>
+<script>
+const $ = (id) => document.getElementById(id), canvas = $("view"), pen = canvas.getContext("2d");
+let sessions = [], points = [], session, clip, frame = 0, marking = null, zoom = 1, middle = [0, 0], mouse = null, playing = 0;
+const pictures = new Map();
+
+const url = (i) => `/frame/${session.name}/${clip.name}/${String(i).padStart(3, "0")}.jpg`;
+function picture(i) {
+  const key = url(i);
+  if (!pictures.has(key)) {
+    const image = new Image();
+    image.onload = draw;
+    image.src = key;
+    pictures.set(key, image);
+    if (pictures.size > 90) pictures.delete(pictures.keys().next().value);
+  }
+  return pictures.get(key);
+}
+function say(text, bad = false) { $("note").textContent = text; $("note").className = bad ? "bad" : ""; }
+async function send(path, body) {
+  const reply = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const value = await reply.json();
+  if (!reply.ok) throw new Error(value.error);
+  return value;
+}
+
+const fit = () => Math.min(canvas.clientWidth / session.size[0], canvas.clientHeight / session.size[1]);
+const toScreen = ([x, y]) => [(x - middle[0]) * zoom + canvas.clientWidth / 2, (y - middle[1]) * zoom + canvas.clientHeight / 2];
+const toFrame = ([x, y]) => [(x - canvas.clientWidth / 2) / zoom + middle[0], (y - canvas.clientHeight / 2) / zoom + middle[1]];
+function whole() { zoom = fit(); middle = session.size.map((v) => v / 2); draw(); }
+function far() {
+  if (!clip.far) return;
+  const [x, y, w, h] = clip.far;
+  zoom = Math.min(canvas.clientWidth / w, canvas.clientHeight / h); middle = [x + w / 2, y + h / 2]; draw();
+}
+
+function draw() {
+  if (!clip) return;
+  const ratio = devicePixelRatio;
+  canvas.width = canvas.clientWidth * ratio; canvas.height = canvas.clientHeight * ratio;
+  pen.scale(ratio, ratio);
+  const image = picture(frame);
+  if (image.complete && image.naturalWidth) {
+    pen.imageSmoothingEnabled = zoom < 3;
+    const [x, y] = toScreen([0, 0]);
+    pen.drawImage(image, x, y, session.size[0] * zoom, session.size[1] * zoom);
+  }
+  const ring = (point, color, dash = [], size = 13) => {
+    const [x, y] = toScreen(point);
+    pen.strokeStyle = color; pen.lineWidth = 2; pen.setLineDash(dash);
+    pen.beginPath(); pen.arc(x, y, size, 0, 7); pen.stroke(); pen.setLineDash([]);
+  };
+  if (marking) marking.forEach((p) => { ring(p, "#d7f205", [], 7); });
+  else if (!playing) {
+    const label = clip.labels[frame], before = clip.labels[frame - 1];
+    if (before?.state === "ball") ring([before.x, before.y], "#ffffff66", [3, 4], 9);
+    if (label?.state === "ball") ring([label.x, label.y], "#d7f205", label.by === "person" ? [] : [5, 4]);
+  }
+  if (mouse && !playing) {
+    // A close-up beside the pointer, because the far ball is only a few pixels wide.
+    const size = 150, power = Math.max(6, zoom * 3), [fx, fy] = toFrame(mouse);
+    let [x, y] = [mouse[0] + 26, mouse[1] - size - 26];
+    if (x + size > canvas.clientWidth) x = mouse[0] - size - 26;
+    if (y < 0) y = mouse[1] + 26;
+    pen.save(); pen.beginPath(); pen.rect(x, y, size, size); pen.clip(); pen.fillStyle = "#000"; pen.fill();
+    pen.imageSmoothingEnabled = false;
+    if (image.complete) pen.drawImage(image, x + size / 2 - fx * power, y + size / 2 - fy * power, session.size[0] * power, session.size[1] * power);
+    pen.strokeStyle = "#ffffffaa"; pen.lineWidth = 1; pen.beginPath();
+    pen.moveTo(x + size / 2, y); pen.lineTo(x + size / 2, y + size / 2 - 12); pen.moveTo(x + size / 2, y + size / 2 + 12); pen.lineTo(x + size / 2, y + size);
+    pen.moveTo(x, y + size / 2); pen.lineTo(x + size / 2 - 12, y + size / 2); pen.moveTo(x + size / 2 + 12, y + size / 2); pen.lineTo(x + size, y + size / 2);
+    pen.stroke(); pen.restore(); pen.strokeStyle = "#ffffff88"; pen.strokeRect(x, y, size, size);
+  }
+}
+
+const checked = (c) => Object.values(c.labels).filter((l) => l.by === "person").length;
+function lists() {
+  $("list").replaceChildren(...sessions.flatMap((s) => {
+    const title = document.createElement("h2"); title.textContent = s.name;
+    return [title, ...s.clips.map((c, i) => {
+      const button = document.createElement("button"), n = checked(c);
+      button.innerHTML = `<span>Clip ${i + 1}</span><span class="${n === c.frames ? "done" : ""}">${n}/${c.frames}</span>`;
+      button.setAttribute("aria-current", c === clip);
+      button.onclick = () => { button.blur(); choose(s, c); };
+      return button;
+    })];
+  }));
+  $("strip").replaceChildren(...Array.from({ length: clip.frames }, (_, i) => {
+    const mark = document.createElement("i"), label = clip.labels[i];
+    mark.className = [label?.state, label && label.by !== "person" && "guess", i === frame && "here"].filter(Boolean).join(" ");
+    mark.title = `Frame ${i + 1}`;
+    mark.onclick = () => go(i);
+    return mark;
+  }));
+  $("task").textContent = marking ? `First the court, not the ball. Click the ${points[marking.length]} (${marking.length + 1} of 4)` : `Frame ${frame + 1} of ${clip.frames}: click the middle of the ball`;
+}
+function choose(s, c) {
+  const moved = s !== session;
+  session = s; clip = c; playing = 0;
+  const first = Array.from({ length: c.frames }, (_, i) => i).find((i) => c.labels[i]?.by !== "person");
+  frame = first ?? 0;
+  marking = s.clicks ? null : [];
+  say(marking ? "Once per session. Scroll to zoom in and be exact." : "");
+  if (moved || marking) whole();
+  go(frame);
+}
+function go(i) {
+  frame = Math.max(0, Math.min(clip.frames - 1, i));
+  lists(); draw();
+  for (let k = 1; k < 4; k++) if (frame + k < clip.frames) picture(frame + k);
+}
+function follow() {
+  // When zoomed in, keep the place where the ball should be next in the middle.
+  const a = clip.labels[frame - 2], b = clip.labels[frame - 1];
+  if (zoom <= fit() * 1.2 || b?.state !== "ball") return;
+  const next = a?.state === "ball" ? [2 * b.x - a.x, 2 * b.y - a.y] : [b.x, b.y];
+  const [x, y] = toScreen(next);
+  if (x < 160 || y < 160 || x > canvas.clientWidth - 160 || y > canvas.clientHeight - 160) middle = next;
+}
+async function mark(label, advance = true) {
+  if (marking || playing) return;
+  const [s, c, i] = [session, clip, frame], old = c.labels[i];
+  if (label) c.labels[i] = { ...label, by: "person" }; else delete c.labels[i];
+  if (advance && i < c.frames - 1) { frame++; follow(); }
+  else if (advance) say("Clip finished. Choose the next one on the left.");
+  go(frame);
+  try { await send("/api/label", { session: s.name, clip: c.name, frame: i, label }); }
+  catch (error) { if (old) c.labels[i] = old; else delete c.labels[i]; say(`Not saved: ${error.message}`, true); lists(); draw(); }
+}
+async function court(point) {
+  marking.push(point);
+  if (marking.length < 4) { lists(); draw(); return; }
+  try {
+    const found = await send("/api/clicks", { session: session.name, clip: clip.name, clicks: marking });
+    session.clicks = found.session.clicks;
+    session.clips.forEach((c, i) => { c.far = found.session.clips[i].far; });
+    marking = null;
+    const low = found.height < 2.3 ? " Low cameras look through the net: click the ball there too when you can see it." : "";
+    say(`Camera: about ${found.height} m high, ${found.back} m behind the baseline.${low}`);
+  } catch (error) { marking = []; say(`${error.message}.`, true); }
+  lists(); draw();
+}
+
+let drag = null;
+canvas.onpointerdown = (e) => {
+  const spot = [e.offsetX, e.offsetY];
+  if (e.button === 2) { drag = spot; canvas.setPointerCapture(e.pointerId); return; }
+  if (e.button || !clip) return;
+  const [x, y] = toFrame(spot);
+  if (x < 0 || y < 0 || x >= session.size[0] || y >= session.size[1]) return;
+  if (marking) court([x, y]); else mark({ state: "ball", x, y });
+};
+canvas.onpointermove = (e) => {
+  mouse = [e.offsetX, e.offsetY];
+  if (drag) { middle = middle.map((v, i) => v - (mouse[i] - drag[i]) / zoom); drag = mouse; }
+  draw();
+};
+canvas.onpointerup = () => { drag = null; };
+canvas.onpointerleave = () => { mouse = null; draw(); };
+canvas.oncontextmenu = (e) => e.preventDefault();
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const spot = [e.offsetX, e.offsetY], held = toFrame(spot);
+  zoom = Math.max(fit(), Math.min(20, zoom * Math.exp(-e.deltaY * 0.004)));
+  const now = toFrame(spot);
+  middle = middle.map((v, i) => v + held[i] - now[i]);
+  draw();
+}, { passive: false });
+
+const keep = () => { const l = clip.labels[frame]; if (l) mark(l); };
+const actions = {
+  ArrowRight: () => go(frame + 1), ArrowLeft: () => go(frame - 1), " ": () => mark({ state: "unseen" }), n: () => mark({ state: "none" }),
+  Enter: keep, Backspace: () => mark(null, false), Delete: () => mark(null, false), f: far, 0: whole, p: play,
+};
+function play() {
+  if (playing) { clearInterval(playing); playing = 0; go(frame); return; }
+  const back = frame;
+  let i = -1;
+  playing = setInterval(() => {
+    if (++i >= clip.frames) { clearInterval(playing); playing = 0; go(back); return; }
+    frame = i; draw();
+  }, 60);
+}
+onkeydown = (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !clip) return;
+  const action = actions[e.key] ?? actions[e.key.toLowerCase()];
+  if (action) { e.preventDefault(); action(); }
+};
+for (const [id, action] of Object.entries({ unseen: actions[" "], none: actions.n, accept: keep, erase: actions.Delete, redo: () => { marking = []; say("Zoom in to be exact."); whole(); lists(); } })) {
+  $(id).onclick = () => { $(id).blur(); if (clip) action(); };
+}
+onresize = () => clip && whole();
+
+fetch("/api/sessions").then((r) => r.json()).then((value) => {
+  ({ sessions, points } = value);
+  if (!sessions.length) { $("task").textContent = "No clips yet. Run: uv run ballfinder demo"; return; }
+  const open = sessions.flatMap((s) => s.clips.map((c) => [s, c]));
+  choose(...(open.find(([, c]) => checked(c) < c.frames) ?? open[0]));
+});
+</script>
+</html>
