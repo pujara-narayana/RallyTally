@@ -1,0 +1,53 @@
+name: ios
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "RallyCore/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", "RallyCore/**", ".github/workflows/ios.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Rules and math (compared with the Python version), then saving, analysis and the match session.
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: No videos, models or signing files in git
+        run: |
+          found=$(git ls-files ios RallyCore | grep -iE '\.(mp4|mov|m4v|mlmodel|p12|p8|cer|mobileprovision)$|\.mlpackage/|\.mlmodelc/' || true)
+          if [ -n "$found" ]; then
+            echo "::error::These files must not be in git (see 'Never commit' in CLAUDE.md)"
+            echo "$found"
+            exit 1
+          fi
+      - run: xcodebuild -version && swift --version
+      - run: swift test --package-path RallyCore
+      - run: swift test --package-path ios/Kits
+
+  build:
+    # The app itself, without a ball model and without signing. It cannot run here: that needs a camera.
+    runs-on: macos-26
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: iPhone, sdk: iphoneos, destination: "generic/platform=iOS" }
+          - { name: simulator, sdk: iphonesimulator, destination: "generic/platform=iOS Simulator" }
+    name: build (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v7
+      - run: >
+          xcodebuild build-for-testing -quiet
+          -project ios/CourtTest.xcodeproj -scheme CourtTest
+          -sdk ${{ matrix.sdk }} -destination "${{ matrix.destination }}"
+          ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
