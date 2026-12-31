@@ -23,3 +23,10 @@ node_modules/
 xcuserdata/
 DerivedData/
 .build/
+
+# Model training
+ml/runs/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/

@@ -15,6 +15,16 @@ Read `docs/architecture.md` before changing how parts connect.
 - Deleting a `clips` row queues its video for deletion through a trigger. Never delete from R2 without going through the queue.
 - Limits (uploads, sizes, lifetimes) live in `private.limits`, not in code.
 
+## Ball model (`ml/`)
+
+- Run `uv run pytest -q` and `uv run ruff check .` from `ml/` after any change. It takes about 30 seconds.
+- Never split one session between training and testing, and never train on `test` sessions.
+- The app is free and open source, but the model is published with it. Footage whose owner did not agree is added as
+  `--rights private`. Do not weaken the check that keeps it out of the app.
+- The model must work from about 1 to 6 m camera height, indoors and outdoors. Look at the scores per group, not only the total.
+- Only labels marked `"by": "person"` are training data.
+- PyTorch stays at the version coremltools supports. Use `samples.batches` for loading: tensors sent between processes hang on a Mac.
+
 ## Never commit
 
 Video, datasets, model weights, or `.env` files.
