@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:RallyTally}/ios/Kits",
+            "name": "Debug replay (ios/Kits)",
+            "target": "replay",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug replay (ios/Kits)"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:RallyTally}/ios/Kits",
+            "name": "Release replay (ios/Kits)",
+            "target": "replay",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release replay (ios/Kits)"
+        }
+    ]
+}

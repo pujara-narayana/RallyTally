@@ -2,13 +2,16 @@
 
 Record a tennis or soccer match with your friends' iPhones, press stop, and get stats and multi-angle highlights.
 
-**Status:** the backend is built, tested and live. The tools to train the ball model work, and a
-first experimental model has been tested on a real match. The iPhone app and share web page are not started.
+**Status:** the backend is built, tested and live. The tools to train the ball model work, and a first experimental
+model has been tested on a real match. A small iPhone app tests whether a phone can do all of this during a match. The
+real app and share web page are not started.
 
 | Folder | What it is |
 |---|---|
 | [backend/](backend) | Accounts, matches, clips and share links (Supabase + Cloudflare R2) |
 | [ml/](ml) | Trains the model that finds the ball |
+| [ios/](ios) | Court Test: the iPhone test app |
+| [RallyCore/](RallyCore) | Rules and math shared by all iPhone code |
 | [docs/filming-guide.md](docs/filming-guide.md) | How to film matches for training |
 | [docs/architecture.md](docs/architecture.md) | How the whole system fits together |
 | [docs/backend-api.md](docs/backend-api.md) | Every backend call the app can make, and how to go live |

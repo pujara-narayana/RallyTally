@@ -1,0 +1,1 @@
+{ "version": 1, "lineLength": 120, "indentation": { "spaces": 4 }, "indentConditionalCompilationBlocks": true, "rules": { "NeverForceUnwrap": false, "NeverUseForceTry": false, "UseLetInEveryBoundCaseVariable": false, "NoBlockComments": true, "OneVariableDeclarationPerLine": false } }

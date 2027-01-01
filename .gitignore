@@ -24,6 +24,9 @@ xcuserdata/
 DerivedData/
 .build/
 
+# The model inside the test app
+ios/CourtTest/Models/name.txt
+
 # Model training
 ml/runs/
 __pycache__/

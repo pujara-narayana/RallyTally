@@ -25,6 +25,15 @@ Read `docs/architecture.md` before changing how parts connect.
 - Only labels marked `"by": "person"` are training data.
 - PyTorch stays at the version coremltools supports. Use `samples.batches` for loading: tensors sent between processes hang on a Mac.
 
+## iPhone code (`RallyCore/`, `ios/`)
+
+- Run `swift test` in `RallyCore/` and in `ios/Kits/` after any change. For screens: `ios/scripts/try-on-mac.sh --test`.
+- `RallyCore` holds rules and math only: no screens, camera or models. Kits never call each other; `MatchRun` connects them.
+- `Court.swift`, `FlightPaths.swift` and `Heatmap.swift` must give the same answers as `ml/`. After changing either side, run
+  `uv run python scripts/swift_fixtures.py` in `ml/`.
+- Recording comes first. Nothing may make the camera wait, and lost pictures are always counted and shown.
+- The simulator cannot judge speed or body tracking. Use `replay --live` on the Mac, then a real phone.
+
 ## Never commit
 
 Video, datasets, model weights, or `.env` files.
