@@ -1,0 +1,392 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C00000000000000000000015 /* AnalysisKit in Frameworks */ = {isa = PBXBuildFile; productRef = C00000000000000000000011 /* AnalysisKit */; };
+		C00000000000000000000016 /* CaptureKit in Frameworks */ = {isa = PBXBuildFile; productRef = C00000000000000000000012 /* CaptureKit */; };
+		C00000000000000000000017 /* MatchRun in Frameworks */ = {isa = PBXBuildFile; productRef = C00000000000000000000013 /* MatchRun */; };
+		C00000000000000000000018 /* RallyCore in Frameworks */ = {isa = PBXBuildFile; productRef = C00000000000000000000014 /* RallyCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C00000000000000000000003 /* CourtTest.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CourtTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10000000000000000000002 /* CourtTestUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CourtTestUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		C10000000000000000000009 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C00000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C00000000000000000000004;
+			remoteInfo = CourtTest;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C00000000000000000000019 /* Exceptions */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/README.md,
+			);
+			target = C00000000000000000000004 /* CourtTest */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C0000000000000000000000E /* CourtTest */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C00000000000000000000019 /* Exceptions */,
+			);
+			path = CourtTest;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000003 /* CourtTestUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CourtTestUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C00000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00000000000000000000015 /* AnalysisKit in Frameworks */,
+				C00000000000000000000016 /* CaptureKit in Frameworks */,
+				C00000000000000000000017 /* MatchRun in Frameworks */,
+				C00000000000000000000018 /* RallyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C00000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				C0000000000000000000000E /* CourtTest */,
+				C10000000000000000000003 /* CourtTestUITests */,
+				C00000000000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C00000000000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C00000000000000000000003 /* CourtTest.app */,
+				C10000000000000000000002 /* CourtTestUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C00000000000000000000004 /* CourtTest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0000000000000000000000B;
+			buildPhases = (
+				C00000000000000000000005 /* Sources */,
+				C00000000000000000000006 /* Frameworks */,
+				C00000000000000000000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C0000000000000000000000E /* CourtTest */,
+			);
+			name = CourtTest;
+			packageProductDependencies = (
+				C00000000000000000000011 /* AnalysisKit */,
+				C00000000000000000000012 /* CaptureKit */,
+				C00000000000000000000013 /* MatchRun */,
+				C00000000000000000000014 /* RallyCore */,
+			);
+			productName = CourtTest;
+			productReference = C00000000000000000000003 /* CourtTest.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C10000000000000000000001 /* CourtTestUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C10000000000000000000005;
+			buildPhases = (
+				C10000000000000000000004 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C10000000000000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C10000000000000000000003 /* CourtTestUITests */,
+			);
+			name = CourtTestUITests;
+			productName = CourtTestUITests;
+			productReference = C10000000000000000000002 /* CourtTestUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C00000000000000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = C00000000000000000000008;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C00000000000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C0000000000000000000000F /* XCLocalSwiftPackageReference "Kits" */,
+				C00000000000000000000010 /* XCLocalSwiftPackageReference "../RallyCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C00000000000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C00000000000000000000004 /* CourtTest */,
+				C10000000000000000000001 /* CourtTestUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C00000000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C00000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C10000000000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C00000000000000000000004 /* CourtTest */;
+			targetProxy = C10000000000000000000009 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C00000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C0000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C0000000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				COREML_CODEGEN_LANGUAGE = None;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Court Test";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Films the match, so the app can find the ball and the players.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Records the match, and listens for racket hits.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationLandscapeRight;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rallytally.courttest;
+				PRODUCT_NAME = CourtTest;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		C0000000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				COREML_CODEGEN_LANGUAGE = None;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Court Test";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Films the match, so the app can find the ball and the players.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Records the match, and listens for racket hits.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationLandscapeRight;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rallytally.courttest;
+				PRODUCT_NAME = CourtTest;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		C10000000000000000000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rallytally.courttest.uitests;
+				PRODUCT_NAME = CourtTestUITests;
+				TEST_TARGET_NAME = CourtTest;
+			};
+			name = Debug;
+		};
+		C10000000000000000000007 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rallytally.courttest.uitests;
+				PRODUCT_NAME = CourtTestUITests;
+				TEST_TARGET_NAME = CourtTest;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C00000000000000000000008 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000009,
+				C0000000000000000000000A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0000000000000000000000B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0000000000000000000000C,
+				C0000000000000000000000D,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C10000000000000000000005 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C10000000000000000000006,
+				C10000000000000000000007,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C0000000000000000000000F /* XCLocalSwiftPackageReference "Kits" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Kits;
+		};
+		C00000000000000000000010 /* XCLocalSwiftPackageReference "../RallyCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../RallyCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C00000000000000000000011 /* AnalysisKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0000000000000000000000F;
+			productName = AnalysisKit;
+		};
+		C00000000000000000000012 /* CaptureKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0000000000000000000000F;
+			productName = CaptureKit;
+		};
+		C00000000000000000000013 /* MatchRun */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0000000000000000000000F;
+			productName = MatchRun;
+		};
+		C00000000000000000000014 /* RallyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C00000000000000000000010;
+			productName = RallyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C00000000000000000000000 /* Project object */;
+}
