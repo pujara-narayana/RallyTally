@@ -1,5 +1,7 @@
 # RallyTally
 
+`Happy New Year 2027 commit`
+
 Record a tennis or soccer match with your friends' iPhones, press stop, and get stats and multi-angle highlights.
 
 **Status:** the backend is built, tested and live. The tools to train the ball model work, and a
